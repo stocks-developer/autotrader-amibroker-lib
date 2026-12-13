@@ -373,7 +373,8 @@ netAccount = "SELFTEST_APILOG_NET";
 
 StaticVarRemove(AT_HTTP_CACHE_PREFIX + "|" + AT_DS_MARGINS + "|" + netAccount + "*");
 
-AT_BASE_URL = "http://127.0.0.1:9";
+/* https: an http:// address is refused before anything is sent (atHttpPost). */
+AT_BASE_URL = "https://127.0.0.1:9";
 
 /* Off on purpose: a REQUEST must be logged whatever this is set to. */
 AT_LOG_CALLS = False;

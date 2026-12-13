@@ -1,0 +1,153 @@
+/*
+* Behaviour test: an http:// server address is refused before anything is
+* sent, and a 401 says whether the key was missing or wrong.
+*
+* Support case 2026-12-10: a user's AT_BASE_URL said http://. The server
+* redirected to https, Windows re-sent the request as a GET without its body,
+* the API key was lost, and the library said "API key was not accepted". He
+* regenerated a key that was fine.
+*
+* Nothing here reaches our servers. The address is 127.0.0.1 port 9, where
+* nothing listens, so even the OLD code (which did send) gets no answer; the
+* 401 replies are canned strings handed straight to atRecordStatus.
+*
+* Run: powershell -ExecutionPolicy Bypass -File tools/amibroker-harness/run-test.ps1 `
+*        -Formula tools/amibroker-harness/tests/at-config-https-and-key.afl
+* Old code: FAIL. Fixed code: PASS.
+*
+* Results are written to a file, because the harness does not capture _TRACE.
+*/
+
+#include <autotrader-http.afl>
+
+AT_TEST_LOG_KEY = "SELFTEST_CONFIG_LOG";
+
+StaticVarSetText(AT_TEST_LOG_KEY, "");
+
+function atTestCheck(label, actual, expected) {
+	soFar = StaticVarGetText(AT_TEST_LOG_KEY);
+	verdict = 0;
+
+	if(actual == expected) {
+		verdict = 1;
+		StaticVarSetText(AT_TEST_LOG_KEY,
+			soFar + "  ok   " + label + " = " + actual + "\n");
+	} else {
+		StaticVarSetText(AT_TEST_LOG_KEY,
+			soFar + "  FAIL " + label + " = " + actual +
+			"  -- expected " + expected + "\n");
+	}
+
+	return verdict;
+}
+
+/* "1" when the text holds the phrase, "0" when not. */
+function atTestHas(text, phrase) {
+	result = "0";
+
+	if(StrFind(text, phrase) > 0) {
+		result = "1";
+	}
+
+	return result;
+}
+
+passes = 0;
+total = 0;
+
+/* A key that is set, so the key-missing branch is not the one tested. */
+AT_API_KEY = "selftest-not-a-real-key";
+
+/*
+* 1. http:// is refused: a command comes back as a plain failure the USER must
+*    fix -- never "check your order book", because nothing was sent.
+*/
+AT_BASE_URL = "http://127.0.0.1:9";
+
+httpStatus = atSendCommand("PLACE_ORDER,SELFTEST_CONFIG,NSE,SBIN,BUY,MARKET,INTRADAY,1,0,0");
+
+total = total + 1;
+passes = passes + atTestCheck("http command status", httpStatus, AT_HTTP_ERROR);
+
+total = total + 1;
+passes = passes + atTestCheck("http command action", atHttpAction, AT_ACTION_USER);
+
+total = total + 1;
+passes = passes + atTestCheck("http message names AT_BASE_URL",
+	atTestHas(atHttpMessage, "AT_BASE_URL"), "1");
+
+total = total + 1;
+passes = passes + atTestCheck("http message says nothing was sent",
+	atTestHas(atHttpMessage, "Nothing was sent"), "1");
+
+/* Same for a read. */
+readStatus = atFetchDataset("SELFTEST_CONFIG", AT_DS_ORDERS);
+
+total = total + 1;
+passes = passes + atTestCheck("http read status", readStatus, AT_HTTP_ERROR);
+
+/*
+* 2. https is still sent, in any letter case. Nothing listens there, so it is
+*    unreachable -- the point is that it was NOT refused.
+*/
+AT_BASE_URL = "HTTPS://127.0.0.1:9";
+
+readStatus = atFetchDataset("SELFTEST_CONFIG", AT_DS_ORDERS);
+
+total = total + 1;
+passes = passes + atTestCheck("https read is attempted", readStatus, AT_HTTP_UNREACHABLE);
+
+AT_BASE_URL = "https://apix.stocksdeveloper.in";
+
+/*
+* 3. The 401 message tells missing from wrong. These are at-service's real
+*    reply bodies (CustomAuthenticationFailureHandler).
+*/
+missingBody = "{\"path\":\"/csv/orders\",\"error\":\"Unauthorized\",\"message\":\"Authentication parameter missing\",\"status\":401}";
+invalidBody = "{\"path\":\"/csv/orders\",\"error\":\"Unauthorized\",\"message\":\"Invalid API Key\",\"status\":401}";
+
+/* As if the server answered: the unreachable read above left this False. */
+atHttpReached = True;
+
+atRecordStatus(atClassify(missingBody, False), missingBody, False);
+
+total = total + 1;
+passes = passes + atTestCheck("key did not arrive -> says so",
+	atTestHas(atHttpMessage, "did not reach the server"), "1");
+
+atRecordStatus(atClassify(invalidBody, False), invalidBody, False);
+
+total = total + 1;
+passes = passes + atTestCheck("key unknown -> says wrong",
+	atTestHas(atHttpMessage, "API key is wrong"), "1");
+
+AT_API_KEY = "<API_KEY>";
+atRecordStatus(atClassify(missingBody, False), missingBody, False);
+
+total = total + 1;
+passes = passes + atTestCheck("key never filled in -> says no key",
+	atTestHas(atHttpMessage, "No API key"), "1");
+
+/***************************** WRITE THE RESULT ******************************/
+
+summary = "";
+
+if(passes == total) {
+	summary = "SELFTEST-RESULT: PASS " + NumToStr(passes, 1.0, False) + " of " +
+		NumToStr(total, 1.0, False) + "\n";
+} else {
+	summary = "SELFTEST-RESULT: FAIL " + NumToStr(total - passes, 1.0, False) +
+		" of " + NumToStr(total, 1.0, False) + " failed\n";
+}
+
+markerPath = "C:/Users/mhatr/workspace/autotrader-amibroker-lib/tools/amibroker-harness/out/marker.txt";
+markerFile = fopen(markerPath, "w");
+
+if(markerFile) {
+	fputs(StaticVarGetText(AT_TEST_LOG_KEY), markerFile);
+	fputs(summary, markerFile);
+	fclose(markerFile);
+}
+
+Filter = 1;
+AddColumn(Close, "Close");

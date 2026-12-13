@@ -67,3 +67,13 @@ if(AT_API_KEY == "<API_KEY>" OR strIsEmpty(AT_API_KEY)) {
 	_TRACE("AutoTrader: SD-ERR-AB-CONFIG: No API key. Open autotrader-http-config.afl " +
 		"and set AT_API_KEY to the key from your AutoTrader Web account settings.");
 }
+
+/*
+* Same for the server address. Over http the key is lost on the way (the
+* server's redirect drops it), so the library sends nothing at all -- see
+* atHttpPost. Say so once here too, rather than only in each failed request.
+*/
+if(StrLeft(StrToLower(AT_BASE_URL), 8) != "https://") {
+	_TRACE("AutoTrader: SD-ERR-AB-CONFIG: AT_BASE_URL must start with https:// (it is " +
+		AT_BASE_URL + "). Open autotrader-http-config.afl and set it to https://apix.stocksdeveloper.in");
+}

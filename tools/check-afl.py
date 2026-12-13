@@ -113,10 +113,16 @@ def strip_noise(src):
     `status` is ordinary English in a comment and an ordinary substring in
     `statusKey`; only whole identifier tokens in code are of interest here.
     """
-    src = re.sub(r"/\*.*?\*/", lambda m: "\n" * m.group(0).count("\n"), src, flags=re.S)
-    src = re.sub(r"//[^\n]*", " ", src)
-    src = re.sub(r'"(?:[^"\\]|\\.)*"', '""', src)
-    return src
+    # One left-to-right pass, so whichever starts first wins: the // inside
+    # "https://..." is part of a string, not a comment that eats its closing quote.
+    def blank(m):
+        text = m.group(0)
+        if text.startswith("/*"):
+            return "\n" * text.count("\n")
+        if text.startswith("//"):
+            return " "
+        return '""'
+    return re.sub(r'/\*.*?\*/|//[^\n]*|"(?:[^"\\\n]|\\.)*"', blank, src, flags=re.S)
 
 
 def chain_for(entry, files=None, stack=None):

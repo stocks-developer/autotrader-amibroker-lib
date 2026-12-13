@@ -306,36 +306,53 @@ function atHttpPost(path, postBody) {
 	atHttpReached = False;
 
 	/*
-	* Timed so the log can say how long the server took.
-	*
-	* This is the number that separates "I am making too many requests" from
-	* "each request is slow", and they need opposite fixes -- a longer TTL for
-	* the first, and nothing the strategy can do about the second.
+	* Only https is ever sent. Over http the server redirects to https, Windows
+	* follows the redirect as a GET without the body, and the API key -- which
+	* travels in that body -- is lost; the reply then looked like a wrong key,
+	* and a user regenerated his key for nothing (support, 2026-12-10). Nothing
+	* leaves the machine here, so the answer is written as the server would have
+	* written a refusal, and every caller reports it the same way.
 	*/
-	startedAt = GetPerformanceCounter();
-
-	handle = InternetPostRequest(url, postBody);
-
-	if(handle) {
+	if(StrLeft(StrToLower(AT_BASE_URL), 8) != "https://") {
 		atHttpReached = True;
+		atLogDurationMs = 0;
+		response = AT_SD_ERROR + "|SD-ERR-AB-CONFIG|" + AT_ACTION_USER +
+			"|Nothing was sent: AT_BASE_URL in autotrader-http-config.afl must start with https:// " +
+			"(it is " + AT_BASE_URL + "). Set it to https://apix.stocksdeveloper.in";
 
+	} else {
 		/*
-		* Read to the end rather than assuming one call returns one line. The
-		* body is split into rows afterwards, by us, so this works whether the
-		* reply arrives a line or a block at a time.
+		* Timed so the log can say how long the server took.
+		*
+		* This is the number that separates "I am making too many requests" from
+		* "each request is slow", and they need opposite fixes -- a longer TTL for
+		* the first, and nothing the strategy can do about the second.
 		*/
-		for(i = 0; i < AT_HTTP_MAX_ROWS; i++) {
-			chunk = InternetReadString(handle);
-			if(chunk == "") {
-				break;
+		startedAt = GetPerformanceCounter();
+
+		handle = InternetPostRequest(url, postBody);
+
+		if(handle) {
+			atHttpReached = True;
+
+			/*
+			* Read to the end rather than assuming one call returns one line. The
+			* body is split into rows afterwards, by us, so this works whether the
+			* reply arrives a line or a block at a time.
+			*/
+			for(i = 0; i < AT_HTTP_MAX_ROWS; i++) {
+				chunk = InternetReadString(handle);
+				if(chunk == "") {
+					break;
+				}
+				response = response + chunk;
 			}
-			response = response + chunk;
+
+			InternetClose(handle);
 		}
 
-		InternetClose(handle);
+		atLogDurationMs = GetPerformanceCounter() - startedAt;
 	}
-
-	atLogDurationMs = GetPerformanceCounter() - startedAt;
 
 	return response;
 }
@@ -412,8 +429,26 @@ procedure atRecordStatus(httpStatus, response, isCommand) {
 	if(httpStatus == AT_HTTP_ERROR) {
 		atRecordError(response);
 	} else if(httpStatus == AT_HTTP_AUTH) {
+		/*
+		* "Missing" and "wrong" need different fixes, and calling both "not
+		* accepted" sent a user to regenerate a key that was fine. The server
+		* names the case in its message: "Authentication parameter missing" when
+		* no key arrived, "Invalid API Key" when the key is not one we know.
+		*/
 		atHttpAction = AT_ACTION_USER;
-		atHttpMessage = "API key was not accepted. Check AT_API_KEY in autotrader-http-config.afl.";
+
+		if(AT_API_KEY == "<API_KEY>" OR strIsEmpty(AT_API_KEY)) {
+			atHttpMessage = "No API key. Set AT_API_KEY in autotrader-http-config.afl " +
+				"to the key from your AutoTrader Web account settings.";
+		} else if(StrFind(response, "parameter missing") > 0) {
+			atHttpMessage = "Your API key did not reach the server, so the key itself is not the problem. " +
+				"Check that AT_BASE_URL in autotrader-http-config.afl is https://apix.stocksdeveloper.in";
+		} else if(StrFind(response, "Invalid API Key") > 0) {
+			atHttpMessage = "API key is wrong. Copy the current key from your AutoTrader Web " +
+				"account settings into AT_API_KEY in autotrader-http-config.afl.";
+		} else {
+			atHttpMessage = "API key was not accepted: " + response;
+		}
 	} else if(httpStatus == AT_HTTP_UNREACHABLE) {
 		if(isCommand) {
 			atHttpAction = AT_ACTION_CHECK;
