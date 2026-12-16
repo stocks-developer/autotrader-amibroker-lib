@@ -1,7 +1,7 @@
 /************************************************
 * Utility functions that work on text data.
 *
-* Wiki: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/Text-Functions
+* Wiki: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/Text-Functions
 *
 * Author: Stocks Developer
 ************************************************/
@@ -10,7 +10,7 @@
 * AmiBroker substring function. Returns a string that is a substring of the string. 
 * Implementation of Java substring function in AmiBroker.
 *
-* Documentation: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/Text-Functions#strSubstring
+* Documentation: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/Text-Functions#strSubstring
 */
 function strSubstring(text, beginIndex, endIndex) {
 
@@ -33,7 +33,7 @@ function strSubstring(text, beginIndex, endIndex) {
 /**
 * Amibroker function that returns first N characters of a string.
 *
-* Documentation: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/Text-Functions#strFirstN
+* Documentation: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/Text-Functions#strFirstN
 */
 function strFirstN(text, n) {
 
@@ -55,7 +55,7 @@ function strFirstN(text, n) {
 /**
 * Amibroker function that returns last N characters of a string.
 *
-* Documentation: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/Text-Functions#strLastN
+* Documentation: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/Text-Functions#strLastN
 */
 function strLastN(text, n) {
 
@@ -78,7 +78,7 @@ function strLastN(text, n) {
 /**
 * Amibroker function to find whether two strings are equal (case-sensitive).
 *
-* Documentation: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/Text-Functions#strEquals
+* Documentation: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/Text-Functions#strEquals
 */
 function strEquals(a, b) {
 	return (a == b);
@@ -87,7 +87,7 @@ function strEquals(a, b) {
 /**
 * Amibroker function to find whether two strings are equal (case-insensitive).
 *
-* Documentation: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/Text-Functions#strEqualsIgnoreCase
+* Documentation: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/Text-Functions#strEqualsIgnoreCase
 */
 function strEqualsIgnoreCase(a, b) {
 	aLower = StrToLower(a);
@@ -99,7 +99,7 @@ function strEqualsIgnoreCase(a, b) {
 /**
 * Amibroker function to find whether a string starts with specified prefix.
 *
-* Documentation: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/Text-Functions#strStartsWith
+* Documentation: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/Text-Functions#strStartsWith
 */
 function strStartsWith(text, prefix) {
 	beginning = strFirstN(text, strlen(prefix));
@@ -110,7 +110,7 @@ function strStartsWith(text, prefix) {
 /**
 * Amibroker function to find whether a string ends with specified suffix.
 *
-* Documentation: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/Text-Functions#strEndsWith
+* Documentation: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/Text-Functions#strEndsWith
 */
 function strEndsWith(text, suffix) {
 	ending = strLastN(text, strlen(suffix));
@@ -122,7 +122,7 @@ function strEndsWith(text, suffix) {
 * Amibroker function to find whether a string is empty or not.
 * It a string contains only whitespaces, then it is considered as an empty string.
 *
-* Documentation: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/Text-Functions#strIsEmpty
+* Documentation: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/Text-Functions#strIsEmpty
 */
 function strIsEmpty(text) {
 	return (StrTrim(text, "") == "");

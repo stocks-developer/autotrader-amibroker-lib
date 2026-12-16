@@ -1,7 +1,7 @@
 /************************************************
 * Utility functions for working with files.
 *
-* Wiki: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/File-Functions
+* Wiki: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/File-Functions
 *
 * Author: Stocks Developer
 ************************************************/
@@ -28,7 +28,7 @@ FILE_DEFAULT_MAX_LINES_SAFETY_CHECK = 100000;
 /**
 * Amibroker function to write a given line along with newline character. Returns True on successful write.
 *
-* Documentation: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/File-Functions#fileWriteLineAdvanced
+* Documentation: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/File-Functions#fileWriteLineAdvanced
 */
 function fileWriteLineAdvanced( filePath, mode, shared, retryCount, line )
 {
@@ -56,7 +56,7 @@ function fileWriteLineAdvanced( filePath, mode, shared, retryCount, line )
 /**
 * Amibroker function to write a given line along with newline character. Returns True on successful write.
 *
-* Documentation: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/File-Functions#fileWriteLine
+* Documentation: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/File-Functions#fileWriteLine
 */
 function fileWriteLine( filePath, line )
 {	
@@ -67,7 +67,7 @@ function fileWriteLine( filePath, line )
 * Amibroker function to read column value from a CSV file by given row number. 
 * Returns column value if found otherwise blank.
 *
-* Documentation: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/File-Functions#fileReadCsvColumn
+* Documentation: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/File-Functions#fileReadCsvColumn
 */
 function fileReadCsvColumn( filePath, rowIndex, columnIndex ) {
 	fh = fopen( filePath, FILE_DEFAULT_READ_MODE );
@@ -103,7 +103,7 @@ function fileReadCsvColumn( filePath, rowIndex, columnIndex ) {
 * Amibroker function to read column value from a CSV file by identifying row by the given rowId. 
 * Returns column value if found otherwise blank.
 *
-* Documentation: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/File-Functions#fileReadCsvColumnByRowId
+* Documentation: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/File-Functions#fileReadCsvColumnByRowId
 */
 function fileReadCsvColumnByRowId( filePath, rowId, rowIdColumnIndex, columnIndex ) {
 	fh = fopen( filePath, FILE_DEFAULT_READ_MODE );

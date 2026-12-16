@@ -1,7 +1,7 @@
 /************************************************
 * A logging library which writes logs to files.
 *
-* Wiki: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/Logging-Functions
+* Wiki: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/Logging-Functions
 *
 * Author: Stocks Developer
 ************************************************/
@@ -119,7 +119,7 @@ function logInternal(category, logText) {
 /**
 * Logs a TRACE category statement.
 *
-* Documentation: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/Logging-Functions#logtrace
+* Documentation: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/Logging-Functions#logtrace
 */
 function logTrace(logText) {
 	logInternal(LOG_TRACE, logText);
@@ -128,7 +128,7 @@ function logTrace(logText) {
 /**
 * Logs a DEBUG category statement.
 *
-* Documentation: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/Logging-Functions#logdebug
+* Documentation: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/Logging-Functions#logdebug
 */
 function logDebug(logText) {
 	logInternal(LOG_DEBUG, logText);
@@ -137,7 +137,7 @@ function logDebug(logText) {
 /**
 * Logs a INFO category statement.
 *
-* Documentation: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/Logging-Functions#loginfo
+* Documentation: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/Logging-Functions#loginfo
 */
 function logInfo(logText) {
 	logInternal(LOG_INFO, logText);
@@ -146,7 +146,7 @@ function logInfo(logText) {
 /**
 * Logs a ERROR category statement.
 *
-* Documentation: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/Logging-Functions#logerror
+* Documentation: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/Logging-Functions#logerror
 */
 function logError(logText) {
 	logInternal(LOG_ERROR, logText);

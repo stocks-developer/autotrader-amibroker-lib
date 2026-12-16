@@ -1,7 +1,7 @@
 /************************************************
 * Miscellaneous utility functions
 *
-* Wiki: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/Miscellaneous-Functions
+* Wiki: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/Miscellaneous-Functions
 *
 * Author: Stocks Developer
 ************************************************/
@@ -19,7 +19,7 @@ amiStaticVarKey = Name() + NumToStr(GetChartID(), 1.0, False);
 /**
 * Stores numeric value in static variable by preparing a unique chart specific key.
 *
-* Documentation: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/Miscellaneous-Functions#amiStaticVarSet
+* Documentation: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/Miscellaneous-Functions#amiStaticVarSet
 */
 procedure amiStaticVarSet(key, value)
 {
@@ -30,7 +30,7 @@ procedure amiStaticVarSet(key, value)
 /**
 * Retrieves numeric data stored in static variable using a unique chart specific key.
 *
-* Documentation: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/Miscellaneous-Functions#amiStaticVarGet
+* Documentation: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/Miscellaneous-Functions#amiStaticVarGet
 */
 function amiStaticVarGet(key)
 {
@@ -44,7 +44,7 @@ function amiStaticVarGet(key)
 /**
 * Stores text value in static variables by preparing a unique chart specific key.
 *
-* Documentation: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/Miscellaneous-Functions#amiStaticVarSetText
+* Documentation: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/Miscellaneous-Functions#amiStaticVarSetText
 */
 procedure amiStaticVarSetText(key, value )
 {
@@ -55,7 +55,7 @@ procedure amiStaticVarSetText(key, value )
 /**
 * Retrieves numeric data stored in static variable using a unique chart specific key.
 *
-* Documentation: https://github.com/Pritesh-Mhatre/amibroker-library/wiki/Miscellaneous-Functions#amiStaticVarGetText
+* Documentation: https://github.com/stocks-developer/autotrader-amibroker-lib/wiki/Miscellaneous-Functions#amiStaticVarGetText
 */
 function amiStaticVarGetText(key )
 {

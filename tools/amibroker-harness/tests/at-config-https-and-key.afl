@@ -100,8 +100,8 @@ passes = passes + atTestCheck("https read is attempted", readStatus, AT_HTTP_UNR
 AT_BASE_URL = "https://apix.stocksdeveloper.in";
 
 /*
-* 3. The 401 message tells missing from wrong. These are at-service's real
-*    reply bodies (CustomAuthenticationFailureHandler).
+* 3. The 401 message tells missing from wrong. These are the server's real
+*    401 reply bodies.
 */
 missingBody = "{\"path\":\"/csv/orders\",\"error\":\"Unauthorized\",\"message\":\"Authentication parameter missing\",\"status\":401}";
 invalidBody = "{\"path\":\"/csv/orders\",\"error\":\"Unauthorized\",\"message\":\"Invalid API Key\",\"status\":401}";
