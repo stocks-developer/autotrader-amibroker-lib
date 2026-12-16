@@ -138,7 +138,7 @@ Two settings control it, both in `autotrader-http-config.afl`:
 - `AT_LOG` is `True` out of the box. It writes only the requests, which is a few lines per account per minute even from a busy chart.
 - `AT_LOG_CALLS` is `False` out of the box. Turn it on and the library also writes the calls it answered from its own copy of the data, so you can see **which** of your calls are driving the requests. Turn it off again afterwards: on an Exploration over hundreds of symbols this writes a great many lines and will slow the scan down.
 
-If the numbers are higher than you expect, the first thing to try is raising `AT_TTL_ORDERS` and `AT_TTL_POSITIONS` in the same file. Lowering them does not get you fresher data, because the server answers anything faster than its own refresh from the copy it already holds.
+If the numbers are higher than you expect, the first thing to try is raising `AT_TTL_ORDERS` and `AT_TTL_POSITIONS` in the same file. Lowering them does not get you fresher data; it only uses more of your API limit.
 
 The file never contains your API key.
 
